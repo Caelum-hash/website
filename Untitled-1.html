@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <title>Personal Note website</title>
+    <script>
+        function addNote() {
+            var note = document.getElementById("note").value;
+            var noteDiv = document.createElement("table");
+            if (note == "") {
+                alert("Please write something or you are not cute >:((");
+                return;
+            }
+            noteDiv.style.border = "1px groove gray";
+            noteDiv.style.padding = "10px";
+            noteDiv.style.marginBottom = "10px";
+            noteDiv.innerHTML = note;
+            document.body.appendChild(noteDiv);
+
+
+            //remove the existing words
+            var textarea = document.getElementById("note");
+            textarea.value = "";
+        }
+    </script>
+</head>
+<body>
+    <h1> My Personal Notebook </h1>
+
+    <br>
+    <div>Type  your note below and click "Add Note". Notes will apear
+    and will not be saved after page reload</div>
+    <br>
+
+    <form>
+        <textarea id="note" rows="4" cols="50" placeholder = "Write your note here..."></textarea>
+        <br>
+        <input type="button" value="Add Note" onclick="addNote()"/>
+    </form>
+    <br>
+    <h2>
+        <strong> Notes: </strong>
+    </h2>
+    
+
+</body>
